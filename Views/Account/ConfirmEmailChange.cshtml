@@ -1,0 +1,22 @@
+@model bool
+@{
+    ViewData["Title"] = "Xác nhận email mới";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-md-8 col-lg-6">
+        @if (Model)
+        {
+            <div class="alert alert-success" role="status">
+                Email mới đã được xác nhận và cập nhật.
+                <a asp-controller="Home" asp-action="Index">Quay về trang chủ</a>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning" role="alert">
+                Liên kết xác nhận email mới không hợp lệ hoặc đã hết hạn.
+            </div>
+        }
+    </div>
+</div>

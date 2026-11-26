@@ -1,0 +1,25 @@
+@model bool
+@{
+    ViewData["Title"] = "Xác thực email";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-md-8 col-lg-6">
+        @if (Model)
+        {
+            <div class="alert alert-success" role="status">
+                <h1 class="h4">Xác thực email thành công</h1>
+                <p>Email của bạn đã được xác thực. Bạn có thể đăng nhập.</p>
+                <a asp-action="Login" class="btn btn-primary">Đăng nhập</a>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning" role="alert">
+                <h1 class="h4">Không thể xác thực email</h1>
+                <p>Liên kết không hợp lệ hoặc đã hết hạn. Bạn có thể yêu cầu gửi lại email xác thực.</p>
+                <a asp-action="ResendConfirmation" class="btn btn-primary">Gửi lại email</a>
+            </div>
+        }
+    </div>
+</div>

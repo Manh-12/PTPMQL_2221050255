@@ -1,12 +1,15 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 using PTPMQL_MVC.Data;
 using PTPMQL_MVC.Models;
+using PTPMQL_MVC.Authorization;
 
 namespace PTPMQL_MVC.Controllers
 {
+    [Authorize(Policy = DynamicPermissionDefaults.PolicyName)]
     public class StudentController : Controller
     {
         // ==================================================

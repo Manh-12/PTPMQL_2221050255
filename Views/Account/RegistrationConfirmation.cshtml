@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Xác nhận đăng ký";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="alert alert-info shadow-sm" role="status">
+            <h1 class="h4">Kiểm tra email</h1>
+            <p class="mb-3">@TempData["AccountMessage"]</p>
+            <a asp-action="ResendConfirmation" class="btn btn-primary">Gửi lại email xác thực</a>
+            <a asp-action="Login" class="btn btn-outline-secondary">Đến đăng nhập</a>
+        </div>
+    </div>
+</div>

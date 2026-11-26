@@ -1,0 +1,28 @@
+@model PTPMQL_MVC.ViewModels.ResendConfirmationViewModel
+@{
+    ViewData["Title"] = "Gửi lại email xác thực";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-md-7 col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3">Gửi lại email xác thực</h1>
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                <form asp-action="ResendConfirmation" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Gửi email</button>
+                    <a asp-action="Login" class="btn btn-outline-secondary">Quay lại</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

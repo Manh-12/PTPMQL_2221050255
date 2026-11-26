@@ -212,3 +212,7 @@ C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\obj\Debug\net
 C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\obj\Debug\net10.0\PTPMQL_MVC.genruntimeconfig.cache
 C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\obj\Debug\net10.0\ref\PTPMQL_MVC.dll
 C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\obj\Debug\net10.0\compressed\y0d5wfw17e-{0}-h3qppj1n43-h3qppj1n43.gz
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\MailKit.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\MimeKit.Core.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\obj\Debug\net10.0\compressed\pfhu1e1wil-{0}-4sqc89su1j-4sqc89su1j.gz
