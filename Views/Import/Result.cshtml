@@ -1,0 +1,40 @@
+@model PTPMQL_MVC.ViewModels.ImportResultViewModel
+@{
+    ViewData["Title"] = "Kết quả nhập dữ liệu";
+}
+
+<div class="container py-4">
+    <h1 class="h2 fw-bold">Kết quả nhập dữ liệu</h1>
+    <p class="text-muted">@Model.TableName · @Model.FileName · @Model.Mode</p>
+
+    <div class="alert alert-success">Hoàn tất xử lý dữ liệu.</div>
+    <div class="row g-3 mb-4">
+        <div class="col-sm-3"><div class="card card-body"><span class="text-muted">Tổng dòng</span><strong>@Model.TotalRows</strong></div></div>
+        <div class="col-sm-3"><div class="card card-body"><span class="text-muted">Thành công</span><strong class="text-success">@Model.SucceededRows</strong></div></div>
+        <div class="col-sm-3"><div class="card card-body"><span class="text-muted">Thất bại</span><strong class="text-danger">@Model.FailedRows</strong></div></div>
+        <div class="col-sm-3"><div class="card card-body"><span class="text-muted">Bỏ qua do trùng</span><strong>@Model.SkippedRows</strong></div></div>
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Bắt đầu</dt><dd class="col-sm-9">@Model.StartedAt.ToLocalTime().ToString("g")</dd>
+        <dt class="col-sm-3">Kết thúc</dt><dd class="col-sm-9">@Model.CompletedAt.ToLocalTime().ToString("g")</dd>
+        <dt class="col-sm-3">Người thực hiện</dt><dd class="col-sm-9">@Model.ExecutedBy</dd>
+    </dl>
+
+    @if (Model.Errors.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm">
+                <thead class="table-light"><tr><th>Dòng</th><th>Cột</th><th>Giá trị</th><th>Lỗi</th></tr></thead>
+                <tbody>
+                    @foreach (var error in Model.Errors)
+                    {
+                        <tr><td>@error.ExcelRow</td><td>@error.Column</td><td>@error.Value</td><td>@error.Message</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <a asp-action="DownloadErrorReport" asp-route-sessionId="@Model.SessionId" class="btn btn-outline-danger">Tải báo cáo lỗi Excel</a>
+    }
+    <a asp-action="Index" class="btn btn-primary">Nhập tệp mới</a>
+</div>

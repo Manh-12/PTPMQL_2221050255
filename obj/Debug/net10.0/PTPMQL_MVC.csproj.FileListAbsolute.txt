@@ -216,3 +216,12 @@ C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net
 C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\MimeKit.Core.dll
 C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\obj\Debug\net10.0\compressed\pfhu1e1wil-{0}-4sqc89su1j-4sqc89su1j.gz
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\ClosedXML.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\ClosedXML.Parser.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\DocumentFormat.OpenXml.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\DocumentFormat.OpenXml.Framework.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\ExcelNumberFormat.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\RBush.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\SixLabors.Fonts.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\bin\Debug\net10.0\System.IO.Packaging.dll
+C:\Users\ptien\OneDrive\Đính kèm\PTPMQL_2221050255\PTPMQL_MVC\obj\Debug\net10.0\compressed\xly1om22pm-{0}-etm1zq8yi1-etm1zq8yi1.gz

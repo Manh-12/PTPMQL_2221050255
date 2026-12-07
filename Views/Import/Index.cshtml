@@ -1,0 +1,71 @@
+@model PTPMQL_MVC.ViewModels.ImportIndexViewModel
+@{
+    ViewData["Title"] = "Nhập dữ liệu từ Excel";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <h1 class="h2 fw-bold">Nhập dữ liệu từ Excel</h1>
+        <p class="text-muted mb-0">Tải mẫu, kiểm tra dữ liệu trước khi ghi vào hệ thống.</p>
+    </div>
+
+    @if (TempData["ImportError"] is string importError)
+    {
+        <div class="alert alert-danger" role="alert">@importError</div>
+    }
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+    <div class="row g-3 mb-4">
+        @foreach (var table in Model.Tables)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h5">@table.Name</h2>
+                        <p class="text-muted">@table.Description</p>
+                        <a asp-action="DownloadTemplate"
+                           asp-route-tableKey="@table.Key"
+                           class="btn btn-outline-primary btn-sm">Tải mẫu Excel</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white"><strong>Tải tệp để kiểm tra</strong></div>
+        <div class="card-body">
+            <form asp-action="Upload" method="post" enctype="multipart/form-data" data-import-ajax="true">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label asp-for="SelectedTableKey" class="form-label">Bảng dữ liệu</label>
+                        <select asp-for="SelectedTableKey" class="form-select" required>
+                            <option value="">-- Chọn bảng --</option>
+                            @foreach (var table in Model.Tables)
+                            {
+                                <option value="@table.Key">@table.Name — @table.Description</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label asp-for="File" class="form-label">Tệp Excel (.xlsx, tối đa 10 MB)</label>
+                        <input asp-for="File" type="file" class="form-control" accept=".xlsx" required />
+                    </div>
+                    <div class="col-md-3 d-grid">
+                        <button type="submit" class="btn btn-primary">Kiểm tra &amp; Xem trước</button>
+                    </div>
+                </div>
+            </form>
+            <div id="importStatus" class="alert d-none mt-3 mb-0" role="status" aria-live="polite"></div>
+            <div id="selectedFileInfo" class="small text-muted mt-2" aria-live="polite"></div>
+        </div>
+    </div>
+    <div class="alert alert-info mt-4 mb-0">
+        Bước kiểm tra không ghi dữ liệu. File chỉ được xử lý trong bộ nhớ; macro và công thức Excel bị từ chối.
+        Bảng Identity và bảng hệ thống không nằm trong danh sách nhập.
+    </div>
+
+    @section Scripts {
+        <script src="~/js/import.js" asp-append-version="true"></script>
+    }
+</div>

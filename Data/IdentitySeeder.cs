@@ -55,7 +55,15 @@ public static class IdentitySeeder
                 "Student:Edit",
                 "Student:Delete",
                 "Faculty:Index",
-                "Faculty:Create"
+                "Faculty:Create",
+                "Import:Index",
+                "Import:DownloadTemplate",
+                "Import:Upload",
+                "Import:Preview",
+                "Import:Append",
+                "Import:Overwrite",
+                "Import:Result",
+                "Import:DownloadErrorReport"
             };
 
             var existingClaims = await roleManager.GetClaimsAsync(managerRole);

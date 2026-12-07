@@ -1,0 +1,146 @@
+@model PTPMQL_MVC.ViewModels.ImportPreviewViewModel
+@{
+    ViewData["Title"] = "Xem trước dữ liệu nhập";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+            <h1 class="h2 fw-bold">Xem trước: @Model.TableName</h1>
+            <p class="text-muted mb-0">@Model.FileName · Tải lúc @Model.UploadedAt.ToString("g")</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+    </div>
+
+    @if (TempData["ImportError"] is string importError)
+    {
+        <div class="alert alert-danger" role="alert">@importError</div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-3"><div class="card card-body"><span class="text-muted">Tổng dòng</span><strong>@Model.TotalRows</strong></div></div>
+        <div class="col-sm-3"><div class="card card-body"><span class="text-muted">Hợp lệ</span><strong class="text-success">@Model.ValidRows</strong></div></div>
+        <div class="col-sm-3"><div class="card card-body"><span class="text-muted">Dòng lỗi</span><strong class="text-danger">@Model.ErrorRows</strong></div></div>
+        <div class="col-sm-3"><div class="card card-body"><span class="text-muted">Bản ghi hiện tại</span><strong>@Model.ExistingRows</strong></div></div>
+    </div>
+    @if (Model.ErrorRows > 0)
+    {
+        <p>
+            <a asp-action="DownloadErrorReport" asp-route-sessionId="@Model.SessionId" class="btn btn-sm btn-outline-danger">
+                Tải báo cáo lỗi Preview
+            </a>
+        </p>
+    }
+
+    <div class="table-responsive card shadow-sm mb-4">
+        <table class="table table-sm table-bordered table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Dòng</th>
+                    @foreach (var header in Model.Headers)
+                    {
+                        <th>@header</th>
+                    }
+                    <th>Kiểm tra</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr class="@(row.IsValid ? "" : "table-danger")">
+                        <td>@row.ExcelRow</td>
+                        @foreach (var header in Model.Headers)
+                        {
+                            <td>@row.Values.GetValueOrDefault(header)</td>
+                        }
+                        <td>
+                            @if (row.IsValid)
+                            {
+                                <span class="badge bg-success">Hợp lệ</span>
+                            }
+                            else
+                            {
+                                @foreach (var error in row.Errors)
+                                {
+                                    <div><strong>@error.Column</strong>: @error.Message</div>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.TotalPages > 1)
+    {
+        <nav aria-label="Phân trang Preview" class="mb-4">
+            <ul class="pagination">
+                <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                    <a class="page-link" asp-action="Preview" asp-route-sessionId="@Model.SessionId" asp-route-page="@(Model.Page - 1)">Trước</a>
+                </li>
+                <li class="page-item disabled"><span class="page-link">@Model.Page / @Model.TotalPages</span></li>
+                <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                    <a class="page-link" asp-action="Preview" asp-route-sessionId="@Model.SessionId" asp-route-page="@(Model.Page + 1)">Sau</a>
+                </li>
+            </ul>
+        </nav>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h5">Ghi bổ sung</h2>
+            <p class="text-muted">Giữ nguyên dữ liệu cũ. Dữ liệu trùng mặc định làm dừng toàn bộ thao tác.</p>
+            <form asp-action="Append" method="post" class="row g-3 align-items-end" data-import-ajax="true">
+                <input type="hidden" name="SessionId" value="@Model.SessionId" />
+                <div class="col-md-5">
+                    <label class="form-label" for="duplicateHandling">Khi gặp dữ liệu trùng</label>
+                    <select class="form-select" id="duplicateHandling" name="DuplicateHandling">
+                        <option value="Reject">Dừng và không lưu dòng nào (mặc định)</option>
+                        <option value="Skip">Bỏ qua dòng trùng, tiếp tục dòng hợp lệ</option>
+                    </select>
+                </div>
+                <div class="col-md-4 form-check ms-md-3">
+                    <input class="form-check-input" type="checkbox" name="SkipInvalidRows" value="true" id="skipInvalidRows" />
+                    <label class="form-check-label" for="skipInvalidRows">Chủ động bỏ qua dòng sai dữ liệu</label>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-success">Ghi bổ sung</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.CanOverwrite)
+    {
+        <div class="card border-danger shadow-sm mt-4">
+            <div class="card-body">
+                <h2 class="h5 text-danger">Ghi đè toàn bộ @Model.TableName</h2>
+                <p class="mb-3">
+                    CẢNH BÁO: @Model.ExistingRows bản ghi hiện tại sẽ bị thay thế bằng @Model.TotalRows dòng trong tệp.
+                    Thao tác bị từ chối nếu bảng có dữ liệu con đang tham chiếu hoặc Preview còn lỗi.
+                </p>
+                <form asp-action="Overwrite" method="post" class="row g-3 align-items-end" data-import-ajax="true">
+                    <input type="hidden" name="SessionId" value="@Model.SessionId" />
+                    <div class="col-md-4">
+                        <label class="form-label" for="confirmationText">Nhập @Model.TableKey để xác nhận</label>
+                        <input class="form-control" id="confirmationText" name="ConfirmationText" autocomplete="off" />
+                    </div>
+                    <div class="col-md-5 form-check ms-md-3">
+                        <input class="form-check-input" type="checkbox" name="ConfirmOverwrite" value="true" id="confirmOverwrite" />
+                        <label class="form-check-label" for="confirmOverwrite">Tôi hiểu và xác nhận thay thế dữ liệu</label>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-danger">Xác nhận ghi đè</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="importStatus" class="alert d-none position-fixed bottom-0 end-0 m-3 shadow"
+     role="status" aria-live="polite" style="z-index: 1080;"></div>
+
+@section Scripts {
+    <script src="~/js/import.js" asp-append-version="true"></script>
+}

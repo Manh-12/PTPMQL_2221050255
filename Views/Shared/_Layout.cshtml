@@ -29,6 +29,9 @@
                         @if (User.IsInRole("Administrator") || User.IsInRole("Manager"))
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Import" asp-action="Index">Nhập Excel</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="Product" asp-action="Index">Sản phẩm</a>
                             </li>
                             <li class="nav-item">

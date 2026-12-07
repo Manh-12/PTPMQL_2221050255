@@ -77,6 +77,8 @@ builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
     options.TokenLifespan = TimeSpan.FromHours(3));
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email:Smtp"));
 builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
+builder.Services.AddSingleton<ImportSessionStore>();
+builder.Services.AddScoped<ExcelImportService>();
 
 builder.Services.AddAuthorization(options =>
 {

@@ -84,3 +84,27 @@ Port 587 dùng STARTTLS; `UseSsl=true` dùng TLS ngay khi kết nối (thường
 - Các thao tác ghi dùng Anti-forgery Token; login có lockout sau 5 lần thất bại trong 15 phút.
 
 Sau khi cập nhật cấu hình và database, chạy `dotnet build` rồi `dotnet run`. Không chia sẻ hoặc commit giá trị User Secrets/SMTP.
+
+## Nhập dữ liệu từ Excel
+
+Chức năng nằm tại `/Import/Index` (liên kết **Nhập Excel** trên thanh điều hướng). Người dùng cần đăng nhập và có quyền `Import:<Action>`; Administrator có toàn quyền, role Manager được cấp các quyền Import khi ứng dụng khởi động. Có thể cấp quyền cho role khác tại màn hình quản lý Role.
+
+Các bảng nghiệp vụ được đăng ký để nhập:
+
+| Bảng | Template | Tham chiếu |
+|---|---|---|
+| Products | `Import_Products.xlsx` | Không |
+| Faculties | `Import_Faculties.xlsx` | Không |
+| TrainingSystems | `Import_TrainingSystems.xlsx` | Không |
+| Majors | `Import_Majors.xlsx` | `FacultyId` phải tồn tại |
+| Students | `Import_Students.xlsx` | `SystemCode` và `MajorCode` phải tồn tại |
+
+Tải mẫu tương ứng, nhập dữ liệu trong sheet `Data`, giữ nguyên tên/thứ tự cột, rồi tải lên để xem Preview. Sheet `HuongDan` ghi quy tắc và ví dụ. Mã nghiệp vụ nên nhập dạng văn bản để giữ số 0 ở đầu. Với sản phẩm, để trống `Id` để hệ thống tự tăng; nhập `Id` chỉ khi cần dùng mã cụ thể.
+
+Preview kiểm tra Data Annotations, khóa ngoại, dữ liệu trùng trong file và database. Phiên được lưu trong bộ nhớ của ứng dụng, gắn với tài khoản, hết hạn sau 30 phút và mất khi ứng dụng khởi động lại. Giới hạn mỗi file là 10 MB và 10.000 dòng; công thức và macro bị từ chối.
+
+- **Ghi bổ sung:** không xóa hoặc sửa bản ghi cũ. Mặc định dừng toàn bộ nếu có dữ liệu trùng; có thể chọn bỏ qua dòng trùng. Muốn bỏ qua các dòng lỗi khác phải chủ động chọn thêm tùy chọn tương ứng.
+- **Ghi đè:** cần xác nhận bằng checkbox và nhập đúng tên bảng. Chỉ thực hiện khi Preview hợp lệ và số bản ghi hiện tại chưa thay đổi. Ghi đè `Faculties`, `Majors` hoặc `TrainingSystems` bị từ chối nếu có bản ghi con đang tham chiếu; không tự xóa dữ liệu liên quan. `Products` và `Students` được thay thế trong transaction.
+- Kết quả ghi rõ số dòng thành công/thất bại/bỏ qua; nếu có lỗi, có thể tải báo cáo Excel. Bảng Identity và bảng hệ thống không được đăng ký và không thể chọn để nhập.
+
+Danh sách allow-list, kiểm tra workbook, template và xử lý transaction nằm trong `Services/ExcelImportService.cs`; các thao tác MVC và Anti-forgery nằm trong `Controllers/ImportController.cs`.
